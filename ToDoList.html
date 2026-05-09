@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List Program</title>
+</head>
+<body>
+
+    <h1>Open the Console to See the To-Do Program</h1>
+    <p>Right click → Inspect → Console</p>
+
+    <script>
+    // To-Do List Program
+    const tasks = [];
+
+    function addTask(task) {
+      tasks.push(task);
+      console.log(`Task added: "${task}"`);
+    }
+
+    function deleteTask(index) {
+      if (index < 0 || index >= tasks.length) {
+        console.log("Invalid index. No task removed.");
+        return;
+      }
+      const removed = tasks.splice(index, 1);
+      console.log(`Task removed: "${removed[0]}"`);
+    }
+
+    function listTasks() {
+      if (tasks.length === 0) {
+        console.log("No tasks in the list.");
+      } else {
+        console.log(tasks);
+      }
+    }
+
+    // Example Scenario (runs automatically when page loads)
+    addTask("Study JavaScript");
+    addTask("Do Homework");
+    listTasks();
+    deleteTask(0);
+    listTasks();
+    </script>
+
+</body>
+</html>
